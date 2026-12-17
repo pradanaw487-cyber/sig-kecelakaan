@@ -28,7 +28,7 @@ jsonSource_LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1.addFeatures(features_
 
 lyr_sig_0.setVisible(true);lyr_LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1.setVisible(true);
 var layersList = [lyr_sig_0,lyr_LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1];
-lyr_LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1.set('fieldAliases', {'WADMKK': 'WADMKK', 'WADMPR': 'WADMPR', 'penumpang': 'penumpang', 'bus': 'bus', 'truk': 'truk', 'spd motor': 'spd motor', 'jumlah': 'jumlah', });
+lyr_LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1.set('fieldAliases', {'WADMKK': 'Kabupaten/Kota', 'WADMPR': 'Provinsi', 'penumpang': 'penumpang', 'bus': 'bus', 'truk': 'truk', 'spd motor': 'spd motor', 'jumlah': 'jumlah', });
 lyr_LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1.set('fieldImages', {'WADMKK': 'TextEdit', 'WADMPR': 'TextEdit', 'penumpang': 'TextEdit', 'bus': 'TextEdit', 'truk': 'TextEdit', 'spd motor': 'TextEdit', 'jumlah': 'TextEdit', });
 lyr_LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1.set('fieldLabels', {'WADMKK': 'inline label', 'WADMPR': 'inline label', 'penumpang': 'inline label', 'bus': 'inline label', 'truk': 'inline label', 'spd motor': 'inline label', 'jumlah': 'inline label', });
 lyr_LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1.on('precompose', function(evt) {

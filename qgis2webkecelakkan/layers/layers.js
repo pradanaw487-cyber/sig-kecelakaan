@@ -28,7 +28,7 @@ jsonSource_LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1.addFeatures(features_
 
 lyr_sig_0.setVisible(true);lyr_LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1.setVisible(true);
 var layersList = [lyr_sig_0,lyr_LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1];
-lyr_LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1.set('fieldAliases', {'WADMKC': 'WADMKC', 'WADMKD': 'WADMKD', 'WADMKK': 'WADMKK', 'WADMPR': 'WADMPR', 'kecelakaan': 'kecelakaan', 'mengiggal': 'mengiggal', 'lukaberat': 'lukaberat', 'lukaringan': 'lukaringan', 'krgmatrial': 'krgmatrial', });
+lyr_LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1.set('fieldAliases', {'WADMKC': 'WADMKC', 'WADMKD': 'WADMKD', 'WADMKK': 'Kabupaten/Kota', 'WADMPR': 'Provinsi', 'kecelakaan': 'kecelakaan', 'mengiggal': 'mengiggal', 'lukaberat': 'lukaberat', 'lukaringan': 'lukaringan', 'krgmatrial': 'krgmatrial', });
 lyr_LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1.set('fieldImages', {'WADMKC': 'TextEdit', 'WADMKD': 'TextEdit', 'WADMKK': 'TextEdit', 'WADMPR': 'TextEdit', 'kecelakaan': 'TextEdit', 'mengiggal': 'TextEdit', 'lukaberat': 'TextEdit', 'lukaringan': 'TextEdit', 'krgmatrial': 'TextEdit', });
 lyr_LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1.set('fieldLabels', {'WADMKC': 'no label', 'WADMKD': 'no label', 'WADMKK': 'header label', 'WADMPR': 'header label', 'kecelakaan': 'header label', 'mengiggal': 'header label', 'lukaberat': 'header label', 'lukaringan': 'header label', 'krgmatrial': 'header label', });
 lyr_LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1.on('precompose', function(evt) {
