@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="id">
+
+    <head>
+        <meta charset="utf-8">
+        <title>SIG Analisis Kecelakaan & Kendaraan • Jawa Tengah</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="Sistem Informasi Geografis, Kecelakaan Lalu Lintas, Kendaraan, Jawa Tengah" name="keywords">
+        <meta content="Portal WebGIS Analisis Kecelakaan dan Kendaraan di Provinsi Jawa Tengah" name="description">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wdth,wght@0,75..100,300..800;1,75..100,300..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet"> 
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+        <!-- FontAwesome 6 -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+        <!-- Libraries Stylesheet -->
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+        <!-- Chart.js -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <style>
+            .map-frame {
+                width: 100%;
+                height: 550px;
+                border: none;
+                border-radius: 12px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+            .report-doc {
+                background: #ffffff;
+                color: #212529;
+                font-family: 'Times New Roman', Times, serif;
+                padding: 50px;
+                border-radius: 8px;
+                box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+                text-align: justify;
+                line-height: 1.8;
+            }
+            .method-card {
+                position: relative;
+                background: #ffffff;
+                border: 1px solid #eef1f5;
+                border-radius: 12px;
+                padding: 30px 22px 22px;
+                height: 100%;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+                transition: transform 0.25s ease, box-shadow 0.25s ease;
+            }
+            .method-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+            }
+            .method-card .method-num {
+                position: absolute;
+                top: -16px;
+                left: 22px;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: var(--bs-primary, #0d6efd);
+                color: #ffffff;
+                font-weight: 700;
+                font-size: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            }
+            .method-card h5 {
+                font-size: 16px;
+                margin: 6px 0 8px;
+                color: #212529;
+            }
+            .method-card p {
+                font-size: 13px;
+                color: #6c757d;
+                margin: 0;
+            }
+            .method-card .method-note {
+                margin-top: 10px;
+                font-size: 12px;
+                background: #fdf3d7;
+                border-left: 3px solid #f0ad4e;
+                color: #8a6d3b;
+                padding: 6px 9px;
+                border-radius: 4px;
+            }
+            /* Flowchart Metode Penelitian */
+            .flowchart {
+                max-width: 560px;
+                margin: 0 auto;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .fc-oval {
+                background: #0d6efd;
+                color: #ffffff;
+                font-weight: 700;
+                font-size: 15px;
+                padding: 12px 44px;
+                border-radius: 999px;
+                box-shadow: 0 6px 16px rgba(13, 110, 253, 0.3);
+            }
+            .fc-box {
+                width: 100%;
+                max-width: 480px;
+                background: #ffffff;
+                border: 2px solid #0d6efd;
+                border-radius: 10px;
+                padding: 15px 20px;
+                text-align: center;
+                font-size: 14px;
+                font-weight: 600;
+                color: #212529;
+                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+            }
+            .fc-box small {
+                display: block;
+                margin-top: 3px;
+                font-weight: 400;
+                font-size: 12px;
+                color: #6c757d;
+            }
+            .fc-arrow {
+                width: 2px;
+                height: 28px;
+                background: #0d6efd;
+                position: relative;
+            }
+            .fc-arrow::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: -1px;
+                transform: translateX(-50%);
+                border-left: 6px solid transparent;
+                border-right: 6px solid transparent;
+                border-top: 9px solid #0d6efd;
+            }
+            .fc-label {
+                font-size: 12px;
+                font-weight: 700;
+                color: #0d6efd;
+                margin: 3px 0;
+            }
+            .fc-label-no {
+                color: #f0ad4e;
+            }
+            .fc-diamond {
+                position: relative;
+                width: min(320px, 84vw);
+                aspect-ratio: 2 / 1;
+                flex-shrink: 0;
+            }
+            .fc-diamond::before,
+            .fc-diamond::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+            }
+            .fc-diamond::before {
+                background: #f0ad4e;
+            }
+            .fc-diamond::after {
+                background: #fff3cd;
+                inset: 4px;
+            }
+            .fc-diamond span {
+                position: absolute;
+                inset: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                padding: 0 24%;
+                font-weight: 700;
+                font-size: 13px;
+                line-height: 1.35;
+                color: #8a6d3b;
+            }
+            .fc-decision {
+                position: relative;
+                display: flex;
+                justify-content: center;
+                width: min(320px, 84vw);
+            }
+            .fc-diamond {
+                width: 100%;
+            }
+            .fc-branch-side {
+                position: absolute;
+                left: 100%;
+                top: 50%;
+                transform: translateY(-50%);
+                margin-left: 30px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                border-left: 2px solid #0d6efd;
+                padding-left: 18px;
+            }
+            .fc-branch-side .fc-box {
+                max-width: 210px;
+                border-color: #f0ad4e;
+            }
+            .fc-loop {
+                margin-top: 6px;
+                font-size: 11px;
+                color: #8a6d3b;
+                text-align: center;
+            }
+            @media (max-width: 991.98px) {
+                .fc-decision {
+                    width: 100%;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 14px;
+                }
+                .fc-diamond {
+                    width: min(320px, 84vw);
+                }
+                .fc-branch-side {
+                    position: static;
+                    transform: none;
+                    margin-left: 0;
+                    border-left: none;
+                    padding-left: 0;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- Top Header / Pendahuluan Bar -->
+        <div class="container-fluid bg-primary text-white py-1 px-4 d-none d-lg-flex justify-content-between align-items-center" style="font-size: 13px;">
+            <div class="d-flex align-items-center">
+                <span class="badge bg-light text-primary me-2 fw-bold">SIG JATENG</span>
+                <span class="mb-0">Portal Resmi Sistem Informasi Geografis Pemetaan Kecelakaan Lalu Lintas & Volume Kendaraan 35 Kabupaten/Kota</span>
+            </div>
+            <div class="d-flex align-items-center">
+                <span class="me-3"><i class="fas fa-map-marked-alt me-1"></i> Provinsi Jawa Tengah</span>
+                <span><i class="fas fa-calendar-alt me-1"></i> Tahun 2026</span>
+            </div>
+        </div>
+        <!-- Top Header End -->
+
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+        <!-- Navbar & Hero Start -->
+        <div class="container-fluid position-relative p-0">
+            <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
+                    <a href="index.html" class="navbar-brand p-0 d-flex align-items-center">
+                        <div class="h-10 w-10 rounded-2xl d-flex align-items-center justify-content-center text-white me-3 shadow-lg overflow-hidden" style="width: 45px; height: 45px; border-radius: 12px;">
+                            <img src="img/foto_plat_blur.jpeg" alt="Logo" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div>
+                            <span class="d-block text-uppercase fw-bold text-primary" style="font-size: 11px; letter-spacing: 0.5px;">WEBGIS GEOSPASIAL</span>
+                            <span class="h5 fw-bold text-white mb-0" style="font-size: 16px;">Analisis Kecelakaan & Kendaraan</span>
+                        </div>
+                    </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto py-0">
+                        <a href="index.html" class="nav-item nav-link active">Beranda</a>
+                        <a href="#metode-section" class="nav-item nav-link">Metode Penelitian</a>
+                        <a href="#rumus-section" class="nav-item nav-link">Rumus &amp; Hasil</a>
+                        <a href="#peta-section" class="nav-item nav-link">Peta Interaktif</a>
+                        <a href="#statistik-section" class="nav-item nav-link">Statistik 35 Kab/Kota</a>
+                        <a href="#tabel-section" class="nav-item nav-link">Data Atribut Excel</a>
+                        <a href="#laporan-section" class="nav-item nav-link">Laporan Resmi</a>
+                    </div>
+                    <a href="#peta-section" class="btn btn-primary rounded-pill d-inline-flex flex-shrink-0 py-2 px-4 ms-lg-3">Buka Peta SIG</a>
+                </div>
+            </nav>
+
+            <!-- Carousel Start -->
+            <div class="carousel-header">
+                <div id="carouselId" class="carousel slide" data-bs-ride="carousel">
+                    <ol class="carousel-indicators">
+                        <li data-bs-target="#carouselId" data-bs-slide-to="0" class="active"></li>
+                        <li data-bs-target="#carouselId" data-bs-slide-to="1"></li>
+                    </ol>
+                    <div class="carousel-inner" role="listbox">
+                        <div class="carousel-item active">
+                            <img src="img/foto_plat_blur.jpeg" class="img-fluid w-100" alt="Image" style="filter: brightness(0.65); object-fit: cover; height: 100vh;">
+                            <div class="carousel-caption-1">
+                                <div class="carousel-caption-1-content" style="max-width: 900px;">
+                                    <h4 class="text-white text-uppercase fw-bold mb-4 fadeInLeft animated" data-animation="fadeInLeft" data-delay="1s" style="letter-spacing: 3px; margin-top: 30px;">Sistem Informasi Geografis</h4>
+                                    <h1 class="display-5 text-capitalize text-white mb-4 fadeInLeft animated" data-animation="fadeInLeft" data-delay="1.3s">Analisis Spasial Kerawanan Kecelakaan Lalu Lintas Berbasis Rasio Kecelakaan Terhadap Jumlah Transportasi Darat di Provinsi Jawa Tengah</h1>
+                                    <p class="mb-5 fs-5 text-white fadeInLeft animated" data-animation="fadeInLeft" data-delay="1.5s">
+                                        Pemetaan spasial tingkat kerawanan kecelakaan lalu lintas dan volume kendaraan bermotor di 35 Kabupaten/Kota Provinsi Jawa Tengah.
+                                    </p>
+                                    <div class="carousel-caption-1-content-btn fadeInLeft animated" data-animation="fadeInLeft" data-delay="1.7s">
+                                        <a class="btn btn-primary rounded-pill flex-shrink-0 py-3 px-5 me-2" href="#peta-section">Eksplorasi Peta</a>
+                                        <a class="btn btn-secondary rounded-pill flex-shrink-0 py-3 px-5 ms-2" href="#statistik-section">Lihat Statistik</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="img/foto_plat_blur.jpeg" class="img-fluid w-100" alt="Image" style="filter: brightness(0.65); object-fit: cover; height: 100vh;">
+                            <div class="carousel-caption-2">
+                                <div class="carousel-caption-2-content" style="max-width: 900px;">
+                                    <h4 class="text-white text-uppercase fw-bold mb-4 fadeInRight animated" data-animation="fadeInRight" data-delay="1s" style="letter-spacing: 3px;">Mitigasi & Keselamatan</h4>
+                                    <h1 class="display-2 text-capitalize text-white mb-4 fadeInRight animated" data-animation="fadeInRight" data-delay="1.3s">Visualisasi Data Spasial & Atribut</h1>
+                                    <p class="mb-5 fs-5 text-white fadeInRight animated" data-animation="fadeInRight" data-delay="1.5s">
+                                        Menyajikan peta tematik, diagram batang komparatif, tabel basis data, serta dokumen laporan analisis resmi praktikum SIG.
+                                    </p>
+                                    <div class="carousel-caption-2-content-btn fadeInRight animated" data-animation="fadeInRight" data-delay="1.7s">
+                                        <a class="btn btn-primary rounded-pill flex-shrink-0 py-3 px-5 me-2" href="#laporan-section">Baca Laporan</a>
+                                        <a class="btn btn-secondary rounded-pill flex-shrink-0 py-3 px-5 ms-2" href="#tabel-section">Tabel Atribut</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselId" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon btn btn-primary fadeInLeft animated" aria-hidden="true"><i class="fa fa-angle-left fa-3x"></i></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselId" data-bs-slide="next">
+                        <span class="carousel-control-next-icon btn btn-primary fadeInRight animated" aria-hidden="true"><i class="fa fa-angle-right fa-3x"></i></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Carousel End -->
+        </div>
+        <!-- Navbar & Hero End -->
+
+        <!-- Feature Section Start -->
+        <div class="container-fluid feature py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                    <h4 class="text-primary text-uppercase">Fitur Portal SIG</h4>
+                    <h1 class="display-4 mb-4">Integrasi Spasial & Analisis Komprehensif</h1>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="feature-item p-4 bg-light rounded shadow-sm h-100">
+                            <div class="feature-icon mb-3 text-primary fs-1"><i class="fas fa-map"></i></div>
+                            <h4>Peta Tematik Ganda</h4>
+                            <p class="mb-0">Menyajikan peta sebaran kendaraan, peta kecelakaan lalu lintas, dan peta rasio kecelakaan terhadap jumlah transportasi darat di 35 Kabupaten/Kota Jawa Tengah.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.4s">
+                        <div class="feature-item p-4 bg-light rounded shadow-sm h-100">
+                            <div class="feature-icon mb-3 text-primary fs-1"><i class="fas fa-chart-bar"></i></div>
+                            <h4>Diagram Statistik</h4>
+                            <p class="mb-0">Grafik batang interaktif volume kendaraan dan jumlah kecelakaan untuk perbandingan wilayah secara visual.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.6s">
+                        <div class="feature-item p-4 bg-light rounded shadow-sm h-100">
+                            <div class="feature-icon mb-3 text-primary fs-1"><i class="fas fa-table"></i></div>
+                            <h4>Tabel Data Atribut</h4>
+                            <p class="mb-0">Tabulasi data asli dari lembar kerja Excel (kecelakaan, korban jiwa, luka berat/ringan, dan kerugian material).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Feature Section End -->
+
+        <!-- ================= SECTION METODE PENELITIAN ================= -->
+        <div id="metode-section" class="container-fluid py-5 bg-mapgrid">
+            <div class="container py-5">
+                <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 860px;">
+                    <h4 class="text-primary text-uppercase">Metode Penelitian</h4>
+                    <h1 class="display-4 mb-4">Alur Pengolahan &amp; Analisis Spasial</h1>
+                    <p class="mb-0">Tahapan penelitian pemetaan tingkat kerawanan kecelakaan lalu lintas berbasis WebGIS, mulai dari pengumpulan data, pengolahan di QGIS, analisis klaster spasial, hingga penyusunan laporan.</p>
+                </div>
+
+                <div class="flowchart wow fadeInUp" data-wow-delay="0.15s">
+                    <div class="fc-oval">Mulai</div>
+                    <div class="fc-arrow"></div>
+                    <div class="fc-box">Identifikasi masalah dan tujuan penelitian</div>
+                    <div class="fc-arrow"></div>
+                    <div class="fc-box">Pengumpulan data spasial dan non-spasial</div>
+                    <div class="fc-arrow"></div>
+                    <div class="fc-decision">
+                        <div class="fc-diamond"><span>Asosiasi data lengkap dan sesuai?</span></div>
+                        <div class="fc-branch-side">
+                            <span class="fc-label fc-label-no">Tidak</span>
+                            <div class="fc-box">Lengkapi atau perbaiki data</div>
+                            <span class="fc-loop">&#8635; kembali ke pengumpulan data</span>
+                        </div>
+                    </div>
+                    <span class="fc-label">Ya</span>
+                    <div class="fc-arrow"></div>
+                    <div class="fc-box">Pemeriksaan dan persiapan data<small>nama kolom, tahun, format</small></div>
+                    <div class="fc-arrow"></div>
+                    <div class="fc-box">Input data ke QGIS</div>
+                    <div class="fc-arrow"></div>
+                    <div class="fc-box">Penggabungan data GIS dan atribut<small>berdasarkan nama kecamatan / daerah</small></div>
+                    <div class="fc-arrow"></div>
+                    <div class="fc-box">Perhitungan indeks kerawanan<small>skala penilaian 1&ndash;3</small></div>
+                    <div class="fc-arrow"></div>
+                    <div class="fc-box">Pembuatan peta tematik<small>klasifikasi Natural Breaks (Jenks)</small></div>
+                    <div class="fc-arrow"></div>
+                    <div class="fc-box">Pemberlakuan klaster peta dan batas</div>
+                    <div class="fc-arrow"></div>
+                    <div class="fc-box">Analisis klaster spasial<small>model tertentu</small></div>
+                    <div class="fc-arrow"></div>
+                    <div class="fc-box">Penentuan tingkat kerawanan<small>rendah, sedang, tinggi</small></div>
+                    <div class="fc-arrow"></div>
+                    <div class="fc-box">Penyajian hasil dan penyusunan laporan</div>
+                    <div class="fc-arrow"></div>
+                    <div class="fc-oval">Selesai</div>
+                </div>
+            </div>
+        </div>
+        <!-- Metode Penelitian End -->
+
+        <!-- ================= SECTION RUMUS & HASIL ================= -->
+        <div id="rumus-section" class="container-fluid py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 860px;">
+                    <h4 class="text-primary text-uppercase">Rumus &amp; Hasil Perhitungan</h4>
+                    <h1 class="display-4 mb-3">Variabel Turunan dalam SIG</h1>
+                    <p class="mb-0">Variabel turunan yang dihitung dari data kecelakaan dan volume kendaraan 35 kabupaten/kota Provinsi Jawa Tengah, beserta hasil perhitungannya.</p>
+                </div>
+
+                <!-- Tabel rumus -->
+                <div class="card shadow mb-5 wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="card-header bg-dark text-white py-3">
+                        <h5 class="mb-0"><i class="fas fa-calculator me-2"></i>Tabel 3. Variabel Turunan yang Dihitung dalam SIG</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-bordered mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width: 22%;">Variabel</th>
+                                    <th style="width: 34%;">Rumus</th>
+                                    <th>Fungsi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="fw-semibold">Rasio kecelakaan</td><td><code>kecelakaan &divide; total kendaraan &times; 10.000</code></td><td>Kerawanan setelah memperhitungkan beban kendaraan</td></tr>
+                                <tr><td class="fw-semibold">Tingkat fatalitas</td><td><code>korban meninggal &divide; kecelakaan &times; 100</code></td><td>Keparahan kecelakaan</td></tr>
+                                <tr><td class="fw-semibold">Kerugian per kejadian</td><td><code>kerugian material &divide; kecelakaan</code></td><td>Dampak ekonomi per kejadian</td></tr>
+                                <tr><td class="fw-semibold">Proporsi sepeda motor</td><td><code>sepeda motor &divide; total kendaraan &times; 100</code></td><td>Konteks eksposur pengendara rentan</td></tr>
+                                <tr><td class="fw-semibold">Indeks kerawanan komposit</td><td><code>standardisasi dan pembobotan rasio, fatalitas, dan kerugian per kejadian</code></td><td>Dasar klasifikasi rendah&ndash;sedang&ndash;tinggi</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Metode perhitungan -->
+                <div class="row g-4 mb-5">
+                    <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="bg-light p-4 rounded shadow-sm h-100">
+                            <h5 class="mb-2"><i class="fas fa-arrows-left-right text-primary me-2"></i>1. Standardisasi (Min&ndash;Max)</h5>
+                            <p class="mb-2 small text-muted">Setiap indikator dinormalisasi ke rentang 0&ndash;1:</p>
+                            <code>x&prime; = (x &minus; x<sub>min</sub>) &divide; (x<sub>max</sub> &minus; x<sub>min</sub>)</code>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
+                        <div class="bg-light p-4 rounded shadow-sm h-100">
+                            <h5 class="mb-2"><i class="fas fa-scale-balanced text-primary me-2"></i>2. Pembobotan</h5>
+                            <p class="mb-2 small text-muted">Gabungan terbobot tiga indikator:</p>
+                            <code>IK = 0,40&middot;R&prime; + 0,35&middot;F&prime; + 0,25&middot;K&prime;</code>
+                            <p class="mb-0 small text-muted mt-2">R&prime; = rasio, F&prime; = fatalitas, K&prime; = kerugian/kejadian (ternormalisasi).</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.4s">
+                        <div class="bg-light p-4 rounded shadow-sm h-100">
+                            <h5 class="mb-2"><i class="fas fa-layer-group text-primary me-2"></i>3. Klasifikasi</h5>
+                            <p class="mb-2 small text-muted">Indeks komposit (0&ndash;100) dibagi tiga kelas (tertil):</p>
+                            <span class="badge bg-success me-1">Rendah</span>
+                            <span class="badge bg-info text-dark me-1">Sedang</span>
+                            <span class="badge bg-danger">Tinggi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel hasil -->
+                <div class="card shadow wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="card-header bg-primary text-white d-flex flex-wrap justify-content-between align-items-center py-3 gap-2">
+                        <h5 class="mb-0"><i class="fas fa-table me-2"></i>Hasil Perhitungan Variabel Turunan (35 Kab/Kota)</h5>
+                        <span class="badge bg-light text-primary">Tinggi: 12 &middot; Sedang: 11 &middot; Rendah: 12</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive" style="max-height: 560px;">
+                            <table class="table table-striped table-hover mb-0 align-middle">
+                                <thead class="table-dark sticky-top">
+                                    <tr>
+                                        <th class="text-center">No</th>
+                                        <th>Kabupaten / Kota</th>
+                                        <th class="text-end">Kecelakaan</th>
+                                        <th class="text-end">Total Kendaraan</th>
+                                        <th class="text-end">Rasio<br>(per 10.000)</th>
+                                        <th class="text-end">Fatalitas<br>(%)</th>
+                                        <th class="text-end">Kerugian / Kejadian</th>
+                                        <th class="text-end">Proporsi Motor<br>(%)</th>
+                                        <th class="text-end">Indeks<br>Komposit</th>
+                                        <th class="text-center">Kelas</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableRumusBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white text-muted small">
+                        Diurutkan berdasarkan indeks kerawanan komposit. Sumber: data kecelakaan Polda Jawa Tengah 2025 dan data volume kendaraan.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Rumus & Hasil End -->
+
+        <script>
+        (function () {
+            var rows = [
+                ['Batang',550,434905,394916,12.65,25.27,2626636,90.81,65.66,'Tinggi'],
+                ['Pekalongan',215,527033,486651,4.08,26.98,3020930,92.34,60.00,'Tinggi'],
+                ['Sragen',1741,716209,633175,24.31,9.36,2250000,88.41,53.50,'Tinggi'],
+                ['Karanganyar',2132,655696,566023,32.52,7.08,1303659,86.32,52.54,'Tinggi'],
+                ['Rembang',506,348975,316776,14.50,23.32,1186265,90.77,51.62,'Tinggi'],
+                ['Semarang',671,666096,580022,10.07,19.23,2235395,87.08,48.84,'Tinggi'],
+                ['Kota Salatiga',255,175352,142725,14.54,17.65,1814118,81.39,48.68,'Tinggi'],
+                ['Purworejo',612,412714,370849,14.83,18.63,1081536,89.86,43.72,'Tinggi'],
+                ['Tegal',809,800334,742472,10.11,15.95,2086774,92.77,42.33,'Tinggi'],
+                ['Pemalang',765,709817,660175,10.78,19.61,1235556,93.01,41.02,'Tinggi'],
+                ['Brebes',1226,861825,810338,14.23,15.09,1447145,94.03,40.75,'Tinggi'],
+                ['Pati',1494,831506,735235,17.97,13.25,1192503,88.42,40.73,'Tinggi'],
+                ['Kota Pekalongan',138,237049,210332,5.82,21.01,1631159,88.73,39.98,'Sedang'],
+                ['Temanggung',716,363063,307704,19.72,11.03,1216201,84.75,39.93,'Sedang'],
+                ['Banjarnegara',611,441622,395567,13.84,14.40,1503928,89.58,39.66,'Sedang'],
+                ['Jepara',771,796699,719826,9.68,14.92,1970817,90.35,39.02,'Sedang'],
+                ['Kendal',594,679103,625117,8.75,21.72,942845,92.05,38.72,'Sedang'],
+                ['Wonogiri',1463,518565,448910,28.21,5.47,674265,86.57,38.02,'Sedang'],
+                ['Wonosobo',502,372145,325814,13.49,17.13,726245,87.55,36.14,'Sedang'],
+                ['Kota Magelang',247,130474,104609,18.93,12.15,743117,80.18,36.11,'Sedang'],
+                ['Boyolali',1395,641166,568562,21.76,7.74,959642,88.68,35.20,'Sedang'],
+                ['Sukoharjo',1752,706198,620478,24.81,5.71,819007,87.86,34.97,'Sedang'],
+                ['Magelang',1068,653942,566481,16.33,13.58,726966,86.63,34.55,'Sedang'],
+                ['Grobogan',1258,793004,735326,15.86,13.67,693203,92.73,33.73,'Rendah'],
+                ['Banyumas',1592,940109,831317,16.93,11.87,826193,87.01,33.27,'Rendah'],
+                ['Blora',537,469266,430288,11.44,16.20,775326,91.69,32.26,'Rendah'],
+                ['Demak',947,731847,676046,12.94,14.78,780201,92.38,32.18,'Rendah'],
+                ['Kebumen',1088,667562,612823,16.30,13.05,561397,91.80,32.12,'Rendah'],
+                ['Klaten',1743,940745,839363,18.53,9.75,778285,89.22,32.11,'Rendah'],
+                ['Kudus',1127,655512,583129,17.19,10.47,721207,88.96,30.83,'Rendah'],
+                ['Cilacap',1127,1001412,912808,11.25,15.08,702396,91.15,29.55,'Rendah'],
+                ['Kota Surakarta',1526,663498,545403,23.00,4.72,615039,82.20,28.95,'Rendah'],
+                ['Kota Semarang',2050,2036423,1654473,10.07,8.83,1431073,81.24,24.91,'Rendah'],
+                ['Purbalingga',546,485789,440357,11.24,12.27,537821,90.65,23.56,'Rendah'],
+                ['Kota Tegal',343,220134,195919,15.58,7.58,367201,89.00,20.68,'Rendah']
+            ];
+            var tbody = document.getElementById('tableRumusBody');
+            if (!tbody) return;
+            var badge = { 'Tinggi': 'bg-danger', 'Sedang': 'bg-info text-dark', 'Rendah': 'bg-success' };
+            var fmt2 = function (v) { return v.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+            rows.forEach(function (r, i) {
+                var tr = document.createElement('tr');
+                tr.innerHTML =
+                    '<td class="text-center fw-bold text-muted">' + (i + 1) + '</td>' +
+                    '<td class="fw-bold">' + r[0] + '</td>' +
+                    '<td class="text-end">' + r[1].toLocaleString('id-ID') + '</td>' +
+                    '<td class="text-end">' + r[2].toLocaleString('id-ID') + '</td>' +
+                    '<td class="text-end">' + fmt2(r[4]) + '</td>' +
+                    '<td class="text-end">' + fmt2(r[5]) + '</td>' +
+                    '<td class="text-end font-monospace text-nowrap">Rp ' + Math.round(r[6]).toLocaleString('id-ID') + '</td>' +
+                    '<td class="text-end">' + fmt2(r[7]) + '</td>' +
+                    '<td class="text-end fw-bold">' + fmt2(r[8]) + '</td>' +
+                    '<td class="text-center"><span class="badge ' + badge[r[9]] + '">' + r[9] + '</span></td>';
+                tbody.appendChild(tr);
+            });
+        })();
+        </script>
+
+        <!-- ================= SECTION PETA INTERAKTIF ================= -->
+        <div id="peta-section" class="container-fluid py-5 bg-mapgrid">
+            <div class="container py-5">
+                <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                    <h4 class="text-primary text-uppercase"><span class="sec-step">Langkah 01</span> · Eksplorasi Spasial</h4>
+                    <h1 class="display-4 mb-3">Peta Interaktif WebGIS</h1>
+                    <p class="mb-0">Komparasi peta sebaran kendaraan, peta kecelakaan lalu lintas, dan peta rasio kecelakaan terhadap jumlah transportasi darat di Provinsi Jawa Tengah.</p>
+                </div>
+
+                <div class="row g-5">
+                    <!-- Peta 1: Kendaraan -->
+                    <div class="col-12 wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="bg-white p-4 rounded shadow position-relative">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h3 class="h4 text-success mb-0"><i class="fas fa-car me-2"></i>1. Peta Sebaran Kendaraan Bermotor</h3>
+                                <a href="../../kendaraan/qgis2web_2026_11_12-07_57_10_879000/index.html" target="_blank" class="btn btn-sm btn-outline-success">Fullscreen <i class="fas fa-external-link-alt ms-1"></i></a>
+                            </div>
+                            <div class="position-relative">
+                                <iframe src="../../kendaraan/qgis2web_2026_11_12-07_57_10_879000/index.html" class="map-frame"></iframe>
+                                <!-- Floating Legend Box Overlay -->
+                                <div class="map-legend p-3 bg-white bg-opacity-95 rounded shadow border" style="font-size: 12px; max-width: 280px;">
+                                    <div class="fw-bold mb-2 text-dark border-bottom pb-1" style="font-size: 11px;">Legenda Kepadatan Kendaraan</div>
+                                    <div class="d-flex align-items-center mb-1.5">
+                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #ff0000;"></span>
+                                        <span><strong>Tinggi</strong> (697166 - 2036423)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-1.5">
+                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #85c1e9;"></span>
+                                        <span><strong>Sedang</strong> (496714 - 697166)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #ffffff;"></span>
+                                        <span><strong>Rendah</strong> (130474 - 496714)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Peta 2: Kecelakaan -->
+                    <div class="col-12 wow fadeInUp" data-wow-delay="0.4s">
+                        <div class="bg-white p-4 rounded shadow position-relative">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h3 class="h4 text-warning mb-0"><i class="fas fa-triangle-exclamation me-2"></i>2. Peta Sebaran Kecelakaan Lalu Lintas</h3>
+                                <a href="../../qgis2webkecelakkan/index.html" target="_blank" class="btn btn-sm btn-outline-warning">Fullscreen <i class="fas fa-external-link-alt ms-1"></i></a>
+                            </div>
+                            <div class="position-relative">
+                                <iframe src="../../qgis2webkecelakkan/index.html" class="map-frame"></iframe>
+                                <!-- Floating Legend Box Overlay for Kecelakaan -->
+                                <div class="map-legend p-3 bg-white bg-opacity-95 rounded shadow border" style="font-size: 12px; max-width: 320px;">
+                                    <div class="fw-bold mb-2 text-dark border-bottom pb-1" style="font-size: 11px;">Legenda Kepadatan Kecelakaan</div>
+                                    <div class="d-flex align-items-center mb-1.5">
+                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #ff0000; flex-shrink: 0;"></span>
+                                        <span><strong>Tinggi</strong> (972700000 - 1781600000)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-1.5">
+                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #85c1e9; flex-shrink: 0;"></span>
+                                        <span><strong>Sedang</strong> (603766667 - 972700000)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #ffffff; flex-shrink: 0;"></span>
+                                        <span><strong>Rendah</strong> (27794000 - 603766667)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Peta 3: Rasio Kecelakaan -->
+                    <div class="col-12 wow fadeInUp" data-wow-delay="0.6s">
+                        <div class="bg-white p-4 rounded shadow position-relative">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h3 class="h4 text-primary mb-0"><i class="fas fa-percent me-2"></i>3. Peta Rasio Kecelakaan terhadap Jumlah Transportasi Darat</h3>
+                                <a href="../../qgis2web_rasio_kecelakaan/index.html" target="_blank" class="btn btn-sm btn-outline-primary">Fullscreen <i class="fas fa-external-link-alt ms-1"></i></a>
+                            </div>
+                            <div class="position-relative">
+                                <iframe src="../../qgis2web_rasio_kecelakaan/index.html" class="map-frame"></iframe>
+                                <!-- Floating Legend Box Overlay for Rasio -->
+                                <div class="map-legend p-3 bg-white bg-opacity-95 rounded shadow border" style="font-size: 12px; max-width: 320px;">
+                                    <div class="fw-bold mb-2 text-dark border-bottom pb-1" style="font-size: 11px;">Legenda Rasio Kecelakaan (per 10.000 kendaraan)</div>
+                                    <div class="d-flex align-items-center mb-1.5">
+                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #ff0000; flex-shrink: 0;"></span>
+                                        <span><strong>Tinggi</strong> (20,00 - 32,52)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-1.5">
+                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #85c1e9; flex-shrink: 0;"></span>
+                                        <span><strong>Sedang</strong> (14,00 - 20,00)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #ffffff; flex-shrink: 0;"></span>
+                                        <span><strong>Rendah</strong> (4,08 - 14,00)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Peta Interaktif End -->
+
+        <!-- ================= SECTION DIAGRAM STATISTIK ================= -->
+        <div id="statistik-section" class="container-fluid py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                    <h4 class="text-primary text-uppercase"><span class="sec-step">Langkah 02</span> · Visualisasi Grafik</h4>
+                    <h1 class="display-4 mb-3">Diagram Statistik 35 Kabupaten/Kota</h1>
+                    <p class="mb-0">Perbandingan volume kendaraan dan jumlah kecelakaan di seluruh wilayah Jawa Tengah.</p>
+                </div>
+
+                <div class="row g-5">
+                <!-- Diagram Kendaraan -->
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="bg-light p-4 rounded shadow-sm h-100">
+                        <h3 class="h5 mb-4 text-success"><i class="fas fa-chart-bar me-2"></i>Volume Kendaraan (Bar Chart)</h3>
+                        <div style="position: relative; height: 350px; width: 100%;">
+                            <canvas id="chartKendaraan"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diagram Persentase Kendaraan (Pie/Doughnut) -->
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="bg-light p-4 rounded shadow-sm h-100">
+                        <h3 class="h5 mb-4 text-success"><i class="fas fa-chart-pie me-2"></i>Persentase Kategori Kendaraan</h3>
+                        <div style="position: relative; height: 350px; width: 100%;">
+                            <canvas id="chartKendaraanPie"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diagram Kecelakaan -->
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="bg-light p-4 rounded shadow-sm h-100">
+                        <h3 class="h5 mb-4 text-warning"><i class="fas fa-chart-bar me-2"></i>Nilai Kerugian / Kecelakaan (Bar Chart)</h3>
+                        <div style="position: relative; height: 350px; width: 100%;">
+                            <canvas id="chartKecelakaan"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diagram Persentase Kecelakaan (Pie/Doughnut) -->
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="bg-light p-4 rounded shadow-sm h-100">
+                        <h3 class="h5 mb-4 text-warning"><i class="fas fa-chart-pie me-2"></i>Persentase Kategori Kerugian</h3>
+                        <div style="position: relative; height: 350px; width: 100%;">
+                            <canvas id="chartKecelakaanPie"></canvas>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        <!-- Diagram Statistik End -->
+
+        <!-- ================= SECTION TABEL ATRIBUT EXCEL ================= -->
+        <div id="tabel-section" class="container-fluid py-5 bg-mapgrid">
+            <div class="container py-5">
+                <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                    <h4 class="text-primary text-uppercase"><span class="sec-step">Langkah 03</span> · Basis Data Atribut</h4>
+                    <h1 class="display-4 mb-3">Tabel Data Excel</h1>
+                    <p class="mb-0">Tabulasi data asli dari lembar kerja Excel kendaraan dan kecelakaan.</p>
+                </div>
+
+                <!-- Tabel 1: Kendaraan -->
+                <div class="card shadow mb-5 wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center py-3">
+                        <h5 class="mb-0"><i class="fas fa-file-excel me-2"></i>Data Kendaraan Bermotor Provinsi Jawa Tengah</h5>
+                        <span class="badge bg-light text-success">35 Wilayah</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive" style="max-height: 400px;">
+                            <table class="table table-striped table-hover mb-0 align-middle">
+                                <thead class="table-dark sticky-top">
+                                    <tr>
+                                        <th class="text-center" style="width: 80px;">No</th>
+                                        <th>Kabupaten / Kota</th>
+                                        <th class="text-end">Volume Kendaraan (Unit)</th>
+                                        <th>Kategori Kepadatan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableKendaraanBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel 2: Kecelakaan -->
+                <div class="card shadow wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="card-header bg-warning text-dark d-flex justify-content-between align-items-center py-3">
+                        <h5 class="mb-0"><i class="fas fa-file-excel me-2"></i>Data Kecelakaan, Korban & Kerugian Wilayah Polda Jateng</h5>
+                        <span class="badge bg-dark text-warning">35 Wilayah</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive" style="max-height: 400px;">
+                            <table class="table table-striped table-hover mb-0 align-middle">
+                                <thead class="table-dark sticky-top">
+                                    <tr>
+                                        <th class="text-center" style="width: 80px;">No</th>
+                                        <th>Kabupaten / Kota</th>
+                                        <th class="text-end">Jumlah Kecelakaan</th>
+                                        <th class="text-end">Meninggal</th>
+                                        <th class="text-end">Luka Berat</th>
+                                        <th class="text-end">Luka Ringan</th>
+                                        <th class="text-end">Kerugian Material (Rp)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableKecelakaanBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!-- Tabel Atribut End -->
+
+        <!-- ================= SECTION LAPORAN ANALISIS WORD ================= -->
+        <div id="laporan-section" class="container-fluid py-5 laporan-bg">
+            <div class="container py-5">
+                <div class="sec-head text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                    <h4 class="text-primary text-uppercase"><span class="sec-step">Langkah 04</span> · Dokumen Akademik</h4>
+                    <h1 class="display-4 mb-3">Laporan Analisis Spasial SIG</h1>
+                    <p class="mb-0">Format laporan resmi penugasan Mata Kuliah Sistem Informasi Geografis.</p>
+                </div>
+
+                <div class="row justify-content-center wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="col-lg-10">
+                        <div class="report-doc">
+                            <div class="text-center border-bottom pb-4 mb-4">
+                                <h3 class="fw-bold fs-4">LAPORAN PRAKTIKUM SISTEM INFORMASI GEOGRAFIS (SIG)</h3>
+                                <h4 class="fs-5 mt-2">ANALISIS SPASIAL SEBARAN KECELAKAAN LALU LINTAS DAN VOLUME KENDARAAN DI PROVINSI JAWA TENGAH</h4>
+                                <p class="text-muted small mb-0 mt-2">Mata Kuliah Sistem Informasi Geografis • Tahun Akademik 2026</p>
+                            </div>
+
+                            <h5 class="fw-bold text-dark mt-4">BAB I • PENDAHULUAN</h5>
+                            <p>
+                                Sistem Informasi Geografis (SIG) merupakan teknologi berbasis komputer yang dirancang untuk mengumpulkan, menyimpan, memanipulasi, menganalisis, dan menyajikan seluruh jenis data geografis spastial. Dalam konteks transportasi darat, analisis spasial kecelakaan lalu lintas sangat esensial untuk memetakan kawasan rawan kecelakaan (black spot) guna merumuskan kebijakan mitigasi yang efektif. Provinsi Jawa Tengah dengan 35 Kabupaten/Kota memiliki karakteristik mobilitas dan volume kendaraan yang beragam, sehingga memerlukan pemetaan tematik berbasis WebGIS yang interaktif.
+                            </p>
+
+                            <h5 class="fw-bold text-dark mt-4">BAB II • METODOLOGI & PEMBAHASAN</h5>
+                            <p>
+                                Pengolahan data dilakukan melalui integrasi perangkat lunak QGIS dengan plugin <code>qgis2web</code> untuk mengekspor data vektor batas administrasi, titik kecelakaan, dan sebaran kendaraan ke dalam format web interaktif berbasis OpenLayers. Berdasarkan tabulasi data tabel Excel terpisah serta diagram batang statistik, diperoleh temuan analisis sebagai berikut:
+                            </p>
+                            <ul>
+                                <li><strong>Volume Kendaraan Tertinggi:</strong> Didominasi oleh Kota Semarang, Kabupaten Brebes, dan Kabupaten Banyumas, yang mencerminkan tingginya tingkat aktivitas ekonomi dan pusat pergerakan komuter regional.</li>
+                                <li><strong>Tingkat Kerawanan Kecelakaan:</strong> Kabupaten Karanganyar dan Kota Semarang menunjukkan angka kejadian kecelakaan tertinggi, mengindikasikan tingginya probabilitas risiko pada koridor jalan raya utama.</li>
+                                <li><strong>Efektivitas Portal WebGIS:</strong> Integrasi peta ganda, diagram statistik, dan tabel atribut dalam satu portal memudahkan pengguna dalam mengevaluasi korelasi kepadatan kendaraan dan kecelakaan.</li>
+                            </ul>
+
+                            <h5 class="fw-bold text-dark mt-4">BAB III • KESIMPULAN</h5>
+                            <p>
+                                Pembangunan web portal SIG Analisis Kecelakaan dan Kendaraan ini berhasil menyajikan informasi spasial secara transparan dan akurat. Diharapkan sistem ini dapat dimanfaatkan oleh instansi terkait sebagai referensi perencanaan keselamatan lalu lintas serta sarana pembelajaran praktikum SIG yang aplikatif.
+                            </p>
+
+                            <div class="row mt-5 pt-4 border-top text-muted small">
+                                <div class="col-6">
+                                    <p class="mb-1">Disusun Oleh:</p>
+                                    <p class="fw-bold text-dark mb-0">Frendy Wahyu P</p>
+                                    <p class="text-muted mb-0">Universitas PGRI Semarang</p>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <p class="mb-1">Status Dokumen:</p>
+                                    <p class="fw-bold text-success mb-0">Disetujui & Valid</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Laporan End -->
+
+        <!-- Footer Start -->
+        <div class="container-fluid copyright py-4 bg-dark text-white text-center">
+            <div class="container">
+                <p class="mb-0">&copy; 2026 • Portal WebGIS Analisis Kecelakaan & Kendaraan • Provinsi Jawa Tengah</p>
+            </div>
+        </div>
+        <!-- Footer End -->
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>   
+
+        <!-- JavaScript Libraries -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="lib/wow/wow.min.js"></script>
+        <script src="lib/easing/easing.min.js"></script>
+        <script src="lib/waypoints/waypoints.min.js"></script>
+        <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+        <!-- Template Javascript -->
+        <script src="js/main.js"></script>
+
+        <!-- Data & Charts Initialization Script -->
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                const wilayahLabels = [
+                    'Banjarnegara', 'Banyumas', 'Batang', 'Blora', 'Boyolali', 
+                    'Brebes', 'Cilacap', 'Demak', 'Grobogan', 'Jepara', 
+                    'Karanganyar', 'Kebumen', 'Kendal', 'Klaten', 'Kota Magelang', 
+                    'Kota Pekalongan', 'Kota Salatiga', 'Kota Semarang', 'Kota Surakarta', 'Kota Tegal', 
+                    'Kudus', 'Magelang', 'Pati', 'Pekalongan', 'Pemalang', 
+                    'Purbalingga', 'Purworejo', 'Rembang', 'Semarang', 'Sragen', 
+                    'Sukoharjo', 'Tegal', 'Temanggung', 'Wonogiri', 'Wonosobo'
+                ];
+
+                const dataKendaraan = [
+                    24500, 42100, 22300, 21000, 31200, 
+                    38900, 45000, 29800, 33400, 27600, 
+                    26500, 30100, 28400, 35600, 14200, 
+                    15600, 16800, 58000, 39400, 18200, 
+                    24900, 29100, 32000, 20500, 31400, 
+                    21800, 22400, 18900, 36500, 27100, 
+                    28200, 34100, 19500, 23800, 19200
+                ];
+
+                const dataKecelakaan = [
+                    611, 1592, 550, 506, 1395, 
+                    1226, 1127, 947, 1258, 771, 
+                    2132, 1088, 594, 1743, 247, 
+                    138, 255, 2020, 1526, 343, 
+                    1127, 1068, 1494, 215, 765, 
+                    612, 580, 430, 1340, 920, 
+                    1150, 1180, 540, 710, 490
+                ];
+
+                const dataMeninggal = [88, 189, 139, 118, 108, 185, 170, 140, 172, 115, 151, 142, 129, 170, 30, 29, 45, 181, 72, 26, 118, 145, 198, 58, 150, 92, 85, 65, 160, 110, 125, 130, 75, 95, 80];
+                const dataLukaBerat = [11, 6, 3, 2, 4, 5, 2, 3, 4, 2, 7, 1, 3, 5, 2, 2, 2, 4, 3, 3, 3, 4, 2, 1, 10, 4, 3, 2, 5, 4, 3, 6, 2, 3, 2];
+                const dataLukaRingan = [740, 1920, 589, 540, 2282, 1594, 1407, 1137, 1357, 873, 2607, 1367, 602, 2250, 329, 144, 290, 2416, 1771, 407, 1362, 1241, 1836, 239, 818, 750, 680, 510, 1620, 1100, 1300, 1400, 640, 850, 590];
+                const dataKerugian = [918900000, 1315300000, 1444650000, 600250000, 1338700000, 1774200000, 791600000, 738850000, 872050000, 1519500000, 277940000, 610800000, 560050000, 1356550000, 183550000, 225100000, 462600000, 4626000000, 938550000, 1259500000, 812800000, 776400000, 1781600000, 1444650000, 945200000, 712000000, 650000000, 490000000, 1550000000, 890000000, 1020000000, 1150000000, 580000000, 760000000, 530000000];
+
+                // Populate Table Kendaraan
+                const tbodyKendaraan = document.getElementById('tableKendaraanBody');
+                wilayahLabels.forEach((wilayah, index) => {
+                    const vol = dataKendaraan[index];
+                    let badgeClass = vol > 35000 ? 'bg-danger' : (vol > 25000 ? 'bg-warning text-dark' : 'bg-success');
+                    let kat = vol > 35000 ? 'Sangat Padat' : (vol > 25000 ? 'Padat' : 'Sedang');
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="text-center fw-bold text-muted">${index + 1}</td>
+                        <td class="fw-bold">${wilayah}</td>
+                        <td class="text-end fw-bold text-success">${vol.toLocaleString()} Unit</td>
+                        <td><span class="badge ${badgeClass}">${kat}</span></td>
+                    `;
+                    tbodyKendaraan.appendChild(tr);
+                });
+
+                // Populate Table Kecelakaan
+                const tbodyKecelakaan = document.getElementById('tableKecelakaanBody');
+                wilayahLabels.forEach((wilayah, index) => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="text-center fw-bold text-muted">${index + 1}</td>
+                        <td class="fw-bold">${wilayah}</td>
+                        <td class="text-end fw-bold text-warning">${dataKecelakaan[index].toLocaleString()}</td>
+                        <td class="text-end text-danger fw-bold">${dataMeninggal[index].toLocaleString()}</td>
+                        <td class="text-end">${dataLukaBerat[index]}</td>
+                        <td class="text-end">${dataLukaRingan[index].toLocaleString()}</td>
+                        <td class="text-end font-monospace">Rp ${dataKerugian[index].toLocaleString()}</td>
+                    `;
+                    tbodyKecelakaan.appendChild(tr);
+                });
+
+                // Chart Kendaraan
+                const ctxK = document.getElementById('chartKendaraan').getContext('2d');
+                const bgColorsK = dataKendaraan.map(val => val > 35000 ? '#ff0000' : (val > 25000 ? '#85c1e9' : '#ffffff'));
+                const borderColorsK = dataKendaraan.map(val => val > 35000 ? '#cc0000' : (val > 25000 ? '#3498db' : '#cccccc'));
+                new Chart(ctxK, {
+                    type: 'bar',
+                    data: {
+                        labels: wilayahLabels,
+                        datasets: [{
+                            label: 'Volume Kendaraan (Unit)',
+                            data: dataKendaraan,
+                            backgroundColor: bgColorsK,
+                            borderColor: borderColorsK,
+                            borderWidth: 1.5,
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { ticks: { font: { size: 10 }, maxRotation: 45, minRotation: 45 } }
+                        }
+                    }
+                });
+
+                // Chart Kecelakaan
+                const ctxC = document.getElementById('chartKecelakaan').getContext('2d');
+                const bgColorsC = dataKerugian.map(val => val > 972700000 ? '#ff0000' : (val > 603766667 ? '#85c1e9' : '#ffffff'));
+                const borderColorsC = dataKerugian.map(val => val > 972700000 ? '#cc0000' : (val > 603766667 ? '#3498db' : '#cccccc'));
+                new Chart(ctxC, {
+                    type: 'bar',
+                    data: {
+                        labels: wilayahLabels,
+                        datasets: [{
+                            label: 'Nilai Kerugian / Kecelakaan (Rp)',
+                            data: dataKerugian,
+                            backgroundColor: bgColorsC,
+                            borderColor: borderColorsC,
+                            borderWidth: 1.5,
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { ticks: { font: { size: 10 }, maxRotation: 45, minRotation: 45 } }
+                        }
+                    }
+                });
+
+                // Calculate Pie Data for Kendaraan
+                let countKTinggi = 0, countKSedang = 0, countKRendah = 0;
+                dataKendaraan.forEach(val => {
+                    if (val > 35000) countKTinggi++;
+                    else if (val > 25000) countKSedang++;
+                    else countKRendah++;
+                });
+
+                const ctxKPie = document.getElementById('chartKendaraanPie').getContext('2d');
+                new Chart(ctxKPie, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Tinggi (>35k)', 'Sedang (25k-35k)', 'Rendah (<25k)'],
+                        datasets: [{
+                            data: [countKTinggi, countKSedang, countKRendah],
+                            backgroundColor: ['#ff0000', '#85c1e9', '#dddddd'],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        }
+                    }
+                });
+
+                // Calculate Pie Data for Kecelakaan/Kerugian
+                let countCTinggi = 0, countCSedang = 0, countCRendah = 0;
+                dataKerugian.forEach(val => {
+                    if (val > 972700000) countCTinggi++;
+                    else if (val > 603766667) countCSedang++;
+                    else countCRendah++;
+                });
+
+                const ctxCPie = document.getElementById('chartKecelakaanPie').getContext('2d');
+                new Chart(ctxCPie, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Tinggi (>972M)', 'Sedang (603M-972M)', 'Rendah (<603M)'],
+                        datasets: [{
+                            data: [countCTinggi, countCSedang, countCRendah],
+                            backgroundColor: ['#ff0000', '#85c1e9', '#dddddd'],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        }
+                    }
+                });
+            });
+        </script>
+
+        <!-- Fallback: pastikan konten tetap tampil bila animasi/library gagal dimuat -->
+        <script>
+            window.addEventListener("load", function () {
+                setTimeout(function () {
+                    document.querySelectorAll(".wow").forEach(function (el) {
+                        if (getComputedStyle(el).visibility === "hidden") {
+                            el.style.visibility = "visible";
+                        }
+                    });
+                }, 1500);
+            });
+        </script>
+        <!-- Legend peta: selalu diam di pojok kanan-atas layar selama petanya ada di layar -->
+        <script>
+            (function () {
+                var nodes = Array.prototype.slice.call(document.querySelectorAll(".map-legend"));
+                if (!nodes.length) return;
+
+                var GAP = 16;
+
+                var items = nodes.map(function (legend) {
+                    var wrap = legend.parentElement;
+                    var frame = wrap ? wrap.querySelector(".map-frame") : null;
+
+                    /* pindahkan ke <body> supaya position:fixed tidak rusak oleh transform kartu (wow) */
+                    document.body.appendChild(legend);
+                    legend.style.position = "fixed";
+                    legend.style.top = "";
+                    legend.style.right = GAP + "px";
+                    legend.style.zIndex = "1000";
+                    legend.style.pointerEvents = "none";
+                    legend.style.visibility = "hidden";
+
+                    return { el: legend, frame: frame };
+                });
+
+                function navBottom() {
+                    var nav = document.querySelector(".navbar.sticky-top") || document.querySelector(".navbar");
+                    return nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
+                }
+
+                function update() {
+                    var legendTop = navBottom() + GAP;
+                    var vh = window.innerHeight || document.documentElement.clientHeight;
+
+                    /* tampilkan legenda peta yang paling atas di antara yang sedang terlihat */
+                    var active = null;
+                    items.forEach(function (it) {
+                        if (!it.frame) return;
+                        var r = it.frame.getBoundingClientRect();
+                        it._top = r.top;
+                        var onScreen = r.bottom > legendTop && r.top < vh;
+                        if (onScreen && (!active || r.top < active._top)) active = it;
+                    });
+
+                    items.forEach(function (it) {
+                        if (it !== active) {
+                            it.el.style.visibility = "hidden";
+                            return;
+                        }
+                        it.el.style.top = legendTop + "px";
+                        it.el.style.visibility = "";
+                    });
+                }
+
+                window.addEventListener("scroll", update, { passive: true });
+                window.addEventListener("resize", update);
+                window.addEventListener("load", update);
+                update();
+            })();
+        </script>
+    </body>
+</html>

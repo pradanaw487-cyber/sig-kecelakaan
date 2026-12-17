@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="./resources/ol.css">
+        <link rel="stylesheet" href="./resources/ol3-layerswitcher.css">
+        <link rel="stylesheet" href="./resources/qgis2web.css">
+        <style>
+        html, body {
+            background-color: #ffffff;
+        }
+        </style>
+        <style>
+        html, body, #map {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        </style>
+        <style>
+        #metode-toggle {
+            position: absolute;
+            top: 10px;
+            left: 60px;
+            z-index: 1000;
+            background: #2c3e50;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-family: sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+        #metode-toggle:hover {
+            background: #1a252f;
+        }
+        #metode-panel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 380px;
+            max-width: 92vw;
+            background: #ffffff;
+            z-index: 1100;
+            box-shadow: 2px 0 14px rgba(0, 0, 0, 0.35);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            font-family: sans-serif;
+        }
+        #metode-panel.open {
+            transform: translateX(0);
+        }
+        #metode-header {
+            background: #2c3e50;
+            color: #ffffff;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #metode-header h2 {
+            margin: 0;
+            font-size: 16px;
+            letter-spacing: 0.3px;
+        }
+        #metode-close {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        #metode-body {
+            padding: 16px;
+            overflow-y: auto;
+            font-size: 13px;
+            color: #333333;
+            line-height: 1.55;
+        }
+        #metode-body p.intro {
+            margin: 0 0 14px;
+            color: #555555;
+        }
+        #metode-body ol {
+            padding-left: 0;
+            margin: 0;
+            list-style: none;
+            counter-reset: step;
+        }
+        #metode-body ol li {
+            position: relative;
+            margin-bottom: 12px;
+            padding-left: 34px;
+            counter-increment: step;
+        }
+        #metode-body ol li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #3498db;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #metode-body .step-title {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        #metode-body .step-desc {
+            display: block;
+            color: #666666;
+            font-size: 12px;
+        }
+        #metode-body li .note {
+            display: block;
+            margin-top: 5px;
+            background: #fdf3d7;
+            border-left: 3px solid #f0ad4e;
+            padding: 6px 8px;
+            font-size: 12px;
+            color: #8a6d3b;
+        }
+        #metode-body .legend-note {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #eeeeee;
+            font-size: 12px;
+            color: #555555;
+        }
+        @media (max-width: 480px) {
+            #metode-panel { width: 100%; }
+        }
+        </style>
+        <title>Web GIS Rasio Kecelakaan terhadap Jumlah Transportasi Darat - Jawa Tengah</title>
+    </head>
+    <body>
+        <div id="map">
+            <div id="popup" class="ol-popup">
+                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+                <div id="popup-content"></div>
+            </div>
+        </div>
+        <button id="metode-toggle" type="button">Metode Penelitian</button>
+        <div id="metode-panel">
+            <div id="metode-header">
+                <h2>Metode Penelitian</h2>
+                <button id="metode-close" type="button" title="Tutup">&times;</button>
+            </div>
+            <div id="metode-body">
+                <p class="intro">Alur penelitian pemetaan tingkat kerawanan kecelakaan lalu lintas berbasis Web GIS:</p>
+                <ol>
+                    <li><span class="step-title">Identifikasi Masalah dan Tujuan</span><span class="step-desc">Menentukan permasalahan, ruang lingkup, dan tujuan penelitian.</span></li>
+                    <li><span class="step-title">Pengumpulan Data Spasial dan Non-Spasial</span><span class="step-desc">Data spasial (batas administrasi) dan non-spasial (jumlah kecelakaan, korban, kerugian material).</span></li>
+                    <li><span class="step-title">Asosiasi Data Lengkap dan Sesuai?</span><span class="step-desc">Pemeriksaan kelengkapan dan kesesuaian data.</span><span class="note">Jika Tidak &rarr; lengkapi atau perbaiki data, lalu ulangi pengumpulan data.</span></li>
+                    <li><span class="step-title">Pemeriksaan dan Persiapan Data</span><span class="step-desc">Menyeragamkan nama kolom, tahun, dan format data.</span></li>
+                    <li><span class="step-title">Input Data ke QGIS</span><span class="step-desc">Memasukkan data spasial dan atribut ke dalam perangkat lunak QGIS.</span></li>
+                    <li><span class="step-title">Penggabungan Data GIS dengan Atribut</span><span class="step-desc">Join data berdasarkan nama kecamatan/daerah.</span></li>
+                    <li><span class="step-title">Perhitungan Indeks Kerawanan</span><span class="step-desc">Menghitung skor/indeks kerawanan dengan skala 1&ndash;3.</span></li>
+                    <li><span class="step-title">Pembuatan Peta Tematik</span><span class="step-desc">Klasifikasi menggunakan Natural Breaks (Jenks).</span></li>
+                    <li><span class="step-title">Klaster Peta dan Batas</span><span class="step-desc">Menetapkan pengelompokan wilayah beserta batasnya.</span></li>
+                    <li><span class="step-title">Analisis Klaster Spasial</span><span class="step-desc">Menganalisis pola pengelompokan spasial dengan model tertentu.</span></li>
+                    <li><span class="step-title">Penentuan Tingkat Kerawanan</span><span class="step-desc">Klasifikasi menjadi rendah, sedang, dan tinggi.</span></li>
+                    <li><span class="step-title">Penyajian Hasil dan Laporan</span><span class="step-desc">Menampilkan hasil pada Web GIS dan menyusun laporan.</span></li>
+                    <li><span class="step-title">Selesai</span></li>
+                </ol>
+                <div class="legend-note">
+                    <strong>Keterangan:</strong> Peta tematik menampilkan tingkat kerawanan berbasis
+                    <em>rasio kecelakaan</em> (jumlah kecelakaan &divide; total kendaraan &times; 10.000)
+                    tiap Kabupaten/Kota di Provinsi Jawa Tengah, diklasifikasikan menjadi
+                    <span style="color:#1a6fb5;font-weight:600;">Rendah</span>,
+                    <span style="color:#1a6fb5;font-weight:600;">Sedang</span>, dan
+                    <span style="color:#c00020;font-weight:600;">Tinggi</span>.
+                </div>
+            </div>
+        </div>
+        <script src="resources/qgis2web_expressions.js"></script>
+        <script src="resources/polyfills.js"></script>
+        <script src="./resources/functions.js"></script>
+        <script src="./resources/ol.js"></script>
+        <script src="./resources/ol3-layerswitcher.js"></script>
+        <script src="layers/LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1.js"></script>
+        <script src="styles/LapakGIScom_BATAS_KABKOTA_AR_EDISI_JULI_2026__1_style.js"></script>
+        <script src="./layers/layers.js" type="text/javascript"></script> 
+        <script src="./resources/qgis2web.js"></script>
+        <script src="./resources/Autolinker.min.js"></script>
+        <script>
+        (function () {
+            var panel = document.getElementById('metode-panel');
+            var toggle = document.getElementById('metode-toggle');
+            var close = document.getElementById('metode-close');
+            if (!panel || !toggle) { return; }
+            toggle.addEventListener('click', function () {
+                panel.classList.toggle('open');
+            });
+            if (close) {
+                close.addEventListener('click', function () {
+                    panel.classList.remove('open');
+                });
+            }
+        })();
+        </script>
+    </body>
+</html>
