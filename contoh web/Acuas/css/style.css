@@ -1,4 +1,4 @@
-
+﻿
 /*** Spinner Start ***/
 /*** Spinner ***/
 #spinner {
@@ -670,7 +670,7 @@
 /*** copyright end ***/
 
 /* ===================================================================
-   WebGIS Custom Enhancements – latar belakang & alur konten
+   WebGIS Custom Enhancements â€“ latar belakang & alur konten
    =================================================================== */
 body {
     background-color: #eef3fb;
@@ -889,18 +889,57 @@ body {
 body {
     zoom: 0.8;
 }
-/* Hero beranda dibuat ringkas (bukan satu layar penuh) */
+
+/* Hero beranda: perbesar kembali foto agar memenuhi layar */
 .carousel .carousel-inner .carousel-item {
-    height: 60vh;
-    min-height: 420px;
+    height: 145vh;
+    min-height: 850px;
     margin-top: 0;
 }
 .carousel .carousel-inner .carousel-item img {
-    height: 100% !important;
+    height: 145vh !important;
 }
 .carousel .carousel-inner .carousel-item .carousel-caption-1,
 .carousel .carousel-inner .carousel-item .carousel-caption-2 {
-    padding-top: 20px;
+    padding-top: 60px;
+    padding-bottom: 20vh;
+}
+
+/* Perbesar seluruh teks hero dan tombol navigasi samping */
+.carousel-caption-1-content,
+.carousel-caption-2-content {
+    max-width: 1150px !important;
+}
+.carousel-caption-1-content h4,
+.carousel-caption-2-content h4 {
+    font-size: clamp(17px, 1.7vw, 23px) !important;
+    letter-spacing: 3px !important;
+    margin-bottom: 18px !important;
+}
+.carousel-caption-1-content h1,
+.carousel-caption-2-content h1 {
+    font-size: clamp(32px, 3.8vw, 54px) !important;
+    line-height: 1.22 !important;
+    margin-bottom: 22px !important;
+}
+.carousel-caption-1-content p,
+.carousel-caption-2-content p {
+    font-size: clamp(17px, 1.5vw, 22px) !important;
+    margin-bottom: 30px !important;
+}
+.carousel-caption-1-content-btn .btn,
+.carousel-caption-2-content-btn .btn {
+    font-size: 19px !important;
+    padding: 15px 34px !important;
+}
+.carousel .carousel-control-prev .carousel-control-prev-icon,
+.carousel .carousel-control-next .carousel-control-next-icon {
+    padding: 28px 28px !important;
+}
+.carousel .carousel-control-prev .carousel-control-prev-icon i,
+.carousel .carousel-control-next .carousel-control-next-icon i {
+    font-size: 48px !important;
+    line-height: 1 !important;
 }
 
 
