@@ -614,18 +614,18 @@
                             <div class="position-relative">
                                 <iframe src="../../kendaraan/qgis2web_2026_11_12-07_57_10_879000/index.html" class="map-frame"></iframe>
                                 <!-- Floating Legend Box Overlay -->
-                                <div class="map-legend p-3 bg-white bg-opacity-95 rounded shadow border" style="font-size: 12px; max-width: 280px;">
-                                    <div class="fw-bold mb-2 text-dark border-bottom pb-1" style="font-size: 11px;">Legenda Kepadatan Kendaraan</div>
-                                    <div class="d-flex align-items-center mb-1.5">
-                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #ff0000;"></span>
+                                <div class="map-legend">
+                                    <div class="legend-title">Legenda Kepadatan Kendaraan</div>
+                                    <div class="legend-item">
+                                        <span class="legend-swatch" style="background-color: #ff0000;"></span>
                                         <span><strong>Tinggi</strong> (697166 - 2036423)</span>
                                     </div>
-                                    <div class="d-flex align-items-center mb-1.5">
-                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #85c1e9;"></span>
+                                    <div class="legend-item">
+                                        <span class="legend-swatch" style="background-color: #85c1e9;"></span>
                                         <span><strong>Sedang</strong> (496714 - 697166)</span>
                                     </div>
-                                    <div class="d-flex align-items-center">
-                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #ffffff;"></span>
+                                    <div class="legend-item">
+                                        <span class="legend-swatch" style="background-color: #ffffff;"></span>
                                         <span><strong>Rendah</strong> (130474 - 496714)</span>
                                     </div>
                                 </div>
@@ -643,18 +643,18 @@
                             <div class="position-relative">
                                 <iframe src="../../qgis2webkecelakkan/index.html" class="map-frame"></iframe>
                                 <!-- Floating Legend Box Overlay for Kecelakaan -->
-                                <div class="map-legend p-3 bg-white bg-opacity-95 rounded shadow border" style="font-size: 12px; max-width: 320px;">
-                                    <div class="fw-bold mb-2 text-dark border-bottom pb-1" style="font-size: 11px;">Legenda Kepadatan Kecelakaan</div>
-                                    <div class="d-flex align-items-center mb-1.5">
-                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #ff0000; flex-shrink: 0;"></span>
+                                <div class="map-legend">
+                                    <div class="legend-title">Legenda Kepadatan Kecelakaan</div>
+                                    <div class="legend-item">
+                                        <span class="legend-swatch" style="background-color: #ff0000;"></span>
                                         <span><strong>Tinggi</strong> (972700000 - 1781600000)</span>
                                     </div>
-                                    <div class="d-flex align-items-center mb-1.5">
-                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #85c1e9; flex-shrink: 0;"></span>
+                                    <div class="legend-item">
+                                        <span class="legend-swatch" style="background-color: #85c1e9;"></span>
                                         <span><strong>Sedang</strong> (603766667 - 972700000)</span>
                                     </div>
-                                    <div class="d-flex align-items-center">
-                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #ffffff; flex-shrink: 0;"></span>
+                                    <div class="legend-item">
+                                        <span class="legend-swatch" style="background-color: #ffffff;"></span>
                                         <span><strong>Rendah</strong> (27794000 - 603766667)</span>
                                     </div>
                                 </div>
@@ -672,18 +672,18 @@
                             <div class="position-relative">
                                 <iframe src="../../qgis2web_rasio_kecelakaan/index.html" class="map-frame"></iframe>
                                 <!-- Floating Legend Box Overlay for Rasio -->
-                                <div class="map-legend p-3 bg-white bg-opacity-95 rounded shadow border" style="font-size: 12px; max-width: 320px;">
-                                    <div class="fw-bold mb-2 text-dark border-bottom pb-1" style="font-size: 11px;">Legenda Rasio Kecelakaan (per 10.000 kendaraan)</div>
-                                    <div class="d-flex align-items-center mb-1.5">
-                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #ff0000; flex-shrink: 0;"></span>
+                                <div class="map-legend">
+                                    <div class="legend-title">Legenda Rasio Kecelakaan (per 10.000 kendaraan)</div>
+                                    <div class="legend-item">
+                                        <span class="legend-swatch" style="background-color: #ff0000;"></span>
                                         <span><strong>Tinggi</strong> (20,00 - 32,52)</span>
                                     </div>
-                                    <div class="d-flex align-items-center mb-1.5">
-                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #85c1e9; flex-shrink: 0;"></span>
+                                    <div class="legend-item">
+                                        <span class="legend-swatch" style="background-color: #85c1e9;"></span>
                                         <span><strong>Sedang</strong> (14,00 - 20,00)</span>
                                     </div>
-                                    <div class="d-flex align-items-center">
-                                        <span class="d-inline-block border me-2" style="width: 14px; height: 14px; background-color: #ffffff; flex-shrink: 0;"></span>
+                                    <div class="legend-item">
+                                        <span class="legend-swatch" style="background-color: #ffffff;"></span>
                                         <span><strong>Rendah</strong> (4,08 - 14,00)</span>
                                     </div>
                                 </div>
@@ -1082,65 +1082,6 @@
                     });
                 }, 1500);
             });
-        </script>
-        <!-- Legend peta: selalu diam di pojok kanan-atas layar selama petanya ada di layar -->
-        <script>
-            (function () {
-                var nodes = Array.prototype.slice.call(document.querySelectorAll(".map-legend"));
-                if (!nodes.length) return;
-
-                var GAP = 16;
-
-                var items = nodes.map(function (legend) {
-                    var wrap = legend.parentElement;
-                    var frame = wrap ? wrap.querySelector(".map-frame") : null;
-
-                    /* pindahkan ke <body> supaya position:fixed tidak rusak oleh transform kartu (wow) */
-                    document.body.appendChild(legend);
-                    legend.style.position = "fixed";
-                    legend.style.top = "";
-                    legend.style.right = GAP + "px";
-                    legend.style.zIndex = "1000";
-                    legend.style.pointerEvents = "none";
-                    legend.style.visibility = "hidden";
-
-                    return { el: legend, frame: frame };
-                });
-
-                function navBottom() {
-                    var nav = document.querySelector(".navbar.sticky-top") || document.querySelector(".navbar");
-                    return nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
-                }
-
-                function update() {
-                    var legendTop = navBottom() + GAP;
-                    var vh = window.innerHeight || document.documentElement.clientHeight;
-
-                    /* tampilkan legenda peta yang paling atas di antara yang sedang terlihat */
-                    var active = null;
-                    items.forEach(function (it) {
-                        if (!it.frame) return;
-                        var r = it.frame.getBoundingClientRect();
-                        it._top = r.top;
-                        var onScreen = r.bottom > legendTop && r.top < vh;
-                        if (onScreen && (!active || r.top < active._top)) active = it;
-                    });
-
-                    items.forEach(function (it) {
-                        if (it !== active) {
-                            it.el.style.visibility = "hidden";
-                            return;
-                        }
-                        it.el.style.top = legendTop + "px";
-                        it.el.style.visibility = "";
-                    });
-                }
-
-                window.addEventListener("scroll", update, { passive: true });
-                window.addEventListener("resize", update);
-                window.addEventListener("load", update);
-                update();
-            })();
         </script>
     </body>
 </html>
