@@ -885,4 +885,16 @@ body {
     }
 }
 
+/* Tampilan zoom 100% dibuat sama rapi & kecil seperti tampilan zoom 80% */
+body {
+    zoom: 0.8;
+}
+.carousel .carousel-inner .carousel-item {
+    height: 125vh;
+    min-height: 750px;
+}
+.carousel .carousel-inner .carousel-item img {
+    height: 125vh !important;
+}
+
 
